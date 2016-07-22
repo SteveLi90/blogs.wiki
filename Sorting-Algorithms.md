@@ -6,8 +6,7 @@ Here is the code written by python and ruby:
 
 **Python:**
 
-`
-def bubble_sort(seq):
+`def bubble_sort(seq):
     """Inefficiently sort the mutable sequence (list) in place.
        seq MUST BE A MUTABLE SEQUENCE.
  
@@ -46,13 +45,10 @@ if __name__ == "__main__":
                 swapped = true
             end
         end
-        
         break if not swapped
     end
     return arr
 end
-
-
 arr = Array.new(10000)
 arr = 10000.times.map{0 + Random.rand(10000)}
 arr = bubbleSort(arr)
