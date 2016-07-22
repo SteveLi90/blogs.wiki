@@ -138,3 +138,53 @@ ary = [7,6,5,9,8,4,3,1,2,0]
 p ary.insertionsort!
 # => [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
 ```
+
+# Shell Sort
+
+The shell sort, sometimes called the “diminishing increment sort,” improves on the insertion sort by breaking the original list into a number of smaller sublists, each of which is sorted using an insertion sort. The unique way that these sublists are chosen is the key to the shell sort. Instead of breaking the list into sublists of contiguous items, the shell sort uses an increment i, sometimes called the gap, to create a sublist by choosing all items that are i items apart.
+
+![shell sort](http://mmbiz.qpic.cn/mmbiz/2A8tXicCG8ymuzP7hgSxdQNWOZWSLfCBN2Y0sg8gyBBiaib2xicPaibFBMO4Z7Micq6P6mIWc3kBmNrJgJN8dGOibckFQ/0?tp=webp&wxfrom=5&wx_lazy=1)
+
+python
+
+```python
+def shell(seq):
+    inc = len(seq) // 2
+    while inc:
+        for i, el in enumerate(seq):
+            while i >= inc and seq[i - inc] > el:
+                seq[i] = seq[i - inc]
+                i -= inc
+            seq[i] = el
+        inc = 1 if inc == 2 else int(inc * 5.0 / 11)
+ 
+data = [22, 7, 2, -5, 8, 4]
+shell(data)
+print data # [-5, 2, 4, 7, 8, 22]
+```
+
+ruby:
+
+```ruby
+class Array
+  def shellsort!
+    inc = length / 2
+    while inc != 0
+      inc.step(length-1) do |i|
+        el = self[i]
+        while i >= inc and self[i - inc] > el
+          self[i] = self[i - inc]
+          i -= inc
+        end
+        self[i] = el
+      end
+      inc = (inc == 2 ? 1 : (inc * 5.0 / 11).to_i)
+    end
+    self
+  end
+end
+ 
+data = [22, 7, 2, -5, 8, 4]
+data.shellsort!
+p data # [-5, 2, 4, 7, 8, 22]
+```
