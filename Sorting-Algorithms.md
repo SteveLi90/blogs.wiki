@@ -14,3 +14,15 @@ Here is the code written by python and ruby:
 
 
 **ruby:**
+
+
+# Selection Sort
+
+Selection sort just select the smallest or biggest element in the set, and put it in the beginning or another empty set.
+
+![selection sort](http://mmbiz.qpic.cn/mmbiz/2A8tXicCG8ymuzP7hgSxdQNWOZWSLfCBNqZiaicWDc1JGYMU25eU49nicWkjWBr7iaPnORA6hpPz95H4sfWjQ7o0yoA/0?tp=webp&wxfrom=5&wx_lazy=1)
+
+**Python:**
+
+**Ruby**
+
