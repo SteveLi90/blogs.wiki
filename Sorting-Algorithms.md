@@ -73,4 +73,24 @@ def selectionSort(alist):
 ```
 
 **Ruby**
+```ruby
+def slct_sort (arr)
+    n = arr.length 
+    (n).times do |j|
+        index = j
+        for i in j..n-1
+            if arr[i] < arr[index]
+                index = i
+            end   
+        end
+        arr[j], arr[index] = arr[index], arr[j]
+    end
+    return arr
+end
+
+arr = Array.new(10000)
+arr = 10000.times.map{0 + Random.rand(10000)}
+arr = slct_sort(arr)
+puts arr
+```
 
