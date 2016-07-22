@@ -10,7 +10,7 @@ Welcome to the blogs wiki!
 +list2
 -list4
 
-    main(){
+     main(){
   extrn a,b,c;
   putchar(a); putchar(b); putchar(c); putchar('!*n');
   }
@@ -18,7 +18,3 @@ Welcome to the blogs wiki!
 a 'hell';
 b 'o, w';
 c 'orld';    
-
-
-
-
