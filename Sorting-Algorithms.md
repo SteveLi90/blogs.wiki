@@ -14,7 +14,7 @@ Here is the code written by python and ruby:
 
 
 **ruby:**
-
+[bubble sort](blogs/bubbleSort.rb)
 
 # Selection Sort
 
