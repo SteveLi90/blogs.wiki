@@ -94,3 +94,44 @@ arr = slct_sort(arr)
 puts arr
 ```
 
+# insertion sort
+Insertion sort iterates, consuming one input element each repetition, and growing a sorted output list. Each iteration, insertion sort removes one element from the input data, finds the location it belongs within the sorted list, and inserts it there. It repeats until no input elements remain.
+
+![insertion sort](https://en.wikipedia.org/wiki/File:Insertion-sort-example-300px.gif)
+
+python
+
+```python
+def insertSort(alist):
+    for i in range(1,len(alist)):
+        curr = alist[i]
+        pos = i
+# compare the current number and the previous number
+        while pos >0 and alist[pos-1]> curr:
+            alist[pos] = alist[pos-1]
+            pos = pos-1
+# put the number in the right place
+        alist[pos]=curr
+```
+
+ruby:
+
+```ruby
+class Array
+  def insertionsort!
+    1.upto(length - 1) do |i|
+      value = self[i]
+      j = i - 1
+      while j >= 0 and self[j] > value
+        self[j+1] = self[j]
+        j -= 1
+      end
+      self[j+1] = value
+    end
+    self
+  end
+end
+ary = [7,6,5,9,8,4,3,1,2,0]
+p ary.insertionsort!
+# => [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+```
