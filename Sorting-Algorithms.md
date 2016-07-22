@@ -10,7 +10,20 @@ Bubble sort is easy, you just need to take the element from the beginning as a c
 Here is the code written by python and ruby:
 
 **Python:**
-
+```python
+def shortBubbleSort(alist):
+    exchanges = True
+    passNum = len(alist)-1
+    while passNum >0 and exchanges:
+        exchanges = False
+        for i in range(passNum):
+            if alist[i]>alist[i+1]:
+                exchanges = Ture
+                temp = alist[i]
+                alist[i] = alist[i+1]
+                alist[i+1] = temp
+        passNum -= 1
+```
 
 
 **ruby:**
