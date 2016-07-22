@@ -59,6 +59,18 @@ Selection sort just select the smallest or biggest element in the set, and excha
 ![selection sort](http://mmbiz.qpic.cn/mmbiz/2A8tXicCG8ymuzP7hgSxdQNWOZWSLfCBNqZiaicWDc1JGYMU25eU49nicWkjWBr7iaPnORA6hpPz95H4sfWjQ7o0yoA/0?tp=webp&wxfrom=5&wx_lazy=1)
 
 **Python:**
+```python
+def selectionSort(alist):
+    for i in range(len(alist)-1,0,-1):   # a loop for each position
+        posMax = 0
+        for loc in range(1,i+1):         # a sub loop to find the largest number
+            if alist[loc]>alist[posMax]:
+                posMax=loc
+
+        temp = alist[i]                  # exchange the number at current
+        alist[i] = alist[posMax]         # position and the largest number
+        alist[posMax] = temp
+```
 
 **Ruby**
 
