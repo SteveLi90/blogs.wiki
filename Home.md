@@ -10,6 +10,7 @@ Welcome to the blogs wiki!
 +list2
 -list4
 
-    a code tab
+    #include <stdio.h>
+
 
 
