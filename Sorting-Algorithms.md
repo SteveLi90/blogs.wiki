@@ -188,3 +188,153 @@ data = [22, 7, 2, -5, 8, 4]
 data.shellsort!
 p data # [-5, 2, 4, 7, 8, 22]
 ```
+
+# Merge Sort
+
+Think about that: if you want to sort a data set, you can divide this dataset by 2, so you can do sort for this two datasets in the same time. In a same way, you can sort this two data sets by four sub datasets. So the minimum dataset has 2 or 1 element. Ok, now you can sort two subdatasets to one dataset. The benefit to do this is these two subdatasets are sequential dataset. so you just need to combine them as the order.
+
+![merge sort](http://mmbiz.qpic.cn/mmbiz/2A8tXicCG8ymuzP7hgSxdQNWOZWSLfCBNTeQBgjTvmp5dvBSzVo0SJYEwmbr6bS2Dxz2qOR7hpv1eHIo6WGr2HA/0?tp=webp&wxfrom=5&wx_lazy=1) 
+
+python:
+
+```python
+from collections import deque
+
+def merge_sort(1st):
+    if len(1st) <=1:
+        return 1st
+    
+    def merge(left,right):
+        merged,left,right = deque(),deque(left),deque(right)
+        while left and right:
+            merged.append(left.popleft() if left[0] <= right[0] else right.popleft())
+        merged.extend(right if right else left)
+        return list(merged)
+    
+    middle = int(len(1st) // 2)
+    left = merge_sort(1st[:middle])
+    right = merge_sort(1st[middle:])
+    return merge(left,right)
+```
+
+python2:
+
+```python
+def mergeSort(alist):
+    if len(alist)>1:
+        mid = len(alist)//2
+        left = alist[:mid]
+        right = alist[mid:]
+
+        mergeSort(left)
+        mergeSort(right)
+
+        i=j=k=0
+
+        while i < len(left) and j < len(right):
+            if left[i] < right[j]:
+                alist[k] = left[i]
+                i+=1
+            else:
+                alist[k]=right[j]
+                j+=1
+            k+=1
+
+        while i < len(left):
+            alist[k] = left[i]
+            i+=1
+            k+=1
+
+        while j < len(right):
+            alist[k] = right[j]
+            j+=1
+            k+=1
+    print("Merging:", alist)
+```
+
+ruby1:
+```ruby
+def merge(left,right)
+    final = []
+    until left.empty? or right.empty?
+        final << (left.first < right.first ? left.shift : right.shift)
+    end
+    final + left + right
+end
+
+def merge_sort(array)
+    return array if array.size < 2
+    pivot = array.size / 2
+    merge(merge_sort(array[0...pivot]), merge_sort(array[pivot..-1]))
+end
+
+arr = Array.new(100000)
+arr = 100000.times.map{0 + Random.rand(100000)}
+arr = merge_sort(arr)
+puts arr
+```
+
+ruby2:
+```ruby
+# !/usr/bin/env ruby
+# Merge Sort Ruby Solution
+# By: Mark Miyashita
+
+def merge_sort(lst)
+  if lst.length <= 1
+    lst
+  else
+    mid = (lst.length / 2).floor
+    left = merge_sort(lst[0..mid - 1])
+    right = merge_sort(lst[mid..lst.length])
+    merge(left, right)
+  end
+end
+
+def merge(left, right)
+  if left.empty?
+    right
+  elsif right.empty?
+    left
+  elsif left.first < right.first
+    [left.first] + merge(left[1..left.length], right)
+  else
+    [right.first] + merge(left, right[1..right.length])
+  end
+end
+
+arr = Array.new(100000)
+arr = 100000.times.map{0 + Random.rand(100000)}
+arr = merge_sort(arr)
+puts arr
+```
+
+# Quick Sort
+
+find a element as the pivot, put the element which less than pivot to the left, and the element greater than pivot to the right. 
+When you start the loop from the beginning and the end in the same time, but only move one~~ If beginning element greater than pivot element, exchange them. 
+
+python:
+
+```python:
+def qsort(arr):
+    if len(arr) <=1:
+        return arr
+    else:
+        pivot = arr[0]
+        return qsort([x for x in arr[1:] if x < pivot]) + [pivot] + qsort([x for x in arr[1:] if x >= pivot])
+```
+
+ruby:
+```ruby
+def quick_sort(array)
+    return array if array.size<2
+    left, right = array[1..-1].partition { |y| y <= array.first }
+    quick_sort(left) + [array.first] + quick_sort(right)
+end
+
+arr = Array.new(100000)
+arr = 100000.times.map{0 + Random.rand(100000)}
+arr = quick_sort(arr)
+puts arr
+```
