@@ -353,7 +353,7 @@ In the second step, a sorted array is created by repeatedly removing the largest
 
 Heapsort can be performed in place. The array can be split into two parts, the sorted array and the heap. The storage of heaps as arrays is diagrammed here. The heap's invariant is preserved after each extraction, so the only cost is that of extraction.
 
-![heap sort](https://en.wikipedia.org/wiki/File:Sorting_heapsort_anim.gif)
+![heap sort](https://upload.wikimedia.org/wikipedia/commons/1/1b/Sorting_heapsort_anim.gif)
 
 Python:
 ```python
