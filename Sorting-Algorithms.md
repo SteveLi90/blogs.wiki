@@ -338,3 +338,85 @@ arr = 100000.times.map{0 + Random.rand(100000)}
 arr = quick_sort(arr)
 puts arr
 ```
+
+# Heap Sort
+
+The heapsort algorithm can be divided into two parts.
+
+In the first step, a heap is built out of the data. The heap is often placed in an array with the layout of a complete binary tree. The complete binary tree maps the binary tree structure into the array indices; each array index represents a node; the index of the node's parent, left child branch, or right child branch are simple expressions. For a zero-based array, the root node is stored at index 0; if i is the index of the current node, then
+
+  ```iParent(i)     = floor((i-1) / 2)
+  iLeftChild(i)  = 2*i + 1
+  iRightChild(i) = 2*i + 2```
+
+In the second step, a sorted array is created by repeatedly removing the largest element from the heap (the root of the heap), and inserting it into the array. The heap is updated after each removal to maintain the heap. Once all objects have been removed from the heap, the result is a sorted array.
+
+Heapsort can be performed in place. The array can be split into two parts, the sorted array and the heap. The storage of heaps as arrays is diagrammed here. The heap's invariant is preserved after each extraction, so the only cost is that of extraction.
+
+![heap sort](https://en.wikipedia.org/wiki/File:Sorting_heapsort_anim.gif)
+
+Python:
+```python
+def heapsort(lst):
+  ''' Heapsort. Note: this function sorts in-place (it mutates the list). '''
+ 
+  # in pseudo-code, heapify only called once, so inline it here
+  for start in range((len(lst)-2)/2, -1, -1):
+    siftdown(lst, start, len(lst)-1)
+ 
+  for end in range(len(lst)-1, 0, -1):
+    lst[end], lst[0] = lst[0], lst[end]
+    siftdown(lst, 0, end - 1)
+  return lst
+ 
+def siftdown(lst, start, end):
+  root = start
+  while True:
+    child = root * 2 + 1
+    if child > end: break
+    if child + 1 <= end and lst[child] < lst[child + 1]:
+      child += 1
+    if lst[root] < lst[child]:
+      lst[root], lst[child] = lst[child], lst[root]
+      root = child
+    else:
+      break
+```
+
+ruby:
+```ruby
+class Array
+  def heapsort
+    self.dup.heapsort!
+  end
+ 
+  def heapsort!
+    # in pseudo-code, heapify only called once, so inline it here
+    ((length - 2) / 2).downto(0) {|start| siftdown(start, length - 1)}
+ 
+    # "end" is a ruby keyword
+    (length - 1).downto(1) do |end_|
+      self[end_], self[0] = self[0], self[end_]
+      siftdown(0, end_ - 1)
+    end
+    self
+  end
+ 
+  def siftdown(start, end_)
+    root = start
+    loop do
+      child = root * 2 + 1
+      break if child > end_
+      if child + 1 <= end_ and self[child] < self[child + 1]
+        child += 1
+      end
+      if self[root] < self[child]
+        self[root], self[child] = self[child], self[root]
+        root = child
+      else
+        break
+      end
+    end
+  end
+end
+```
